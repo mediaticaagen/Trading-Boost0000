@@ -190,11 +190,11 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 
 /* From Uiverse.io by bilal_9731 - https://uiverse.io/bilal_9731/new-moose-50
    MIT License, Copyright (c) bilal_9731 (Bilal Bostan) */
-.tb-hero-candles{display:flex;justify-content:center;padding:20px;background:#00000000;margin:24px auto 0;pointer-events:none;direction:ltr}
-.tb-hero-candles__chart{display:flex;align-items:flex-end;height:80px;gap:4px}
-.tb-hero-candles__candle{width:6px;height:110%;position:relative;animation:tb-hero-candle-fade 2.6s infinite ease-in-out;filter:drop-shadow(0 0 2.7px #ffff)}
-.tb-hero-candles__candle::after{content:"";position:absolute;left:0;width:100%;background:#ffff;border:1px solid #ffff;bottom:var(--b);height:var(--h)}
-.tb-hero-candles__candle::before{content:"";position:absolute;left:63%;transform:translateX(-50%);width:1px;background:#ffff;bottom:var(--wb);height:var(--wh)}
+.tb-hero-candles{position:absolute;z-index:0;right:-3%;bottom:8%;display:flex;justify-content:center;width:min(76vw,780px);padding:30px 0;margin:0;background:transparent;opacity:.14;color:#3781fc;pointer-events:none;user-select:none;direction:ltr}
+.tb-hero-candles__chart{display:flex;align-items:flex-end;width:100%;height:220px;gap:clamp(5px,1.1vw,16px)}
+.tb-hero-candles__candle{flex:1;min-width:0;height:110%;position:relative;animation:tb-hero-candle-fade 2.6s infinite ease-in-out;filter:drop-shadow(0 0 2.7px currentColor)}
+.tb-hero-candles__candle::after{content:"";position:absolute;left:0;width:100%;background:currentColor;border:1px solid currentColor;bottom:var(--b);height:var(--h)}
+.tb-hero-candles__candle::before{content:"";position:absolute;left:63%;transform:translateX(-50%);width:1px;background:currentColor;bottom:var(--wb);height:var(--wh)}
 .tb-hero-candles__candle:nth-child(1){--b:7.1%;--h:18.93%;--wb:0%;--wh:31.95%;animation-delay:0s}
 .tb-hero-candles__candle:nth-child(2){--b:26.04%;--h:2.37%;--wb:19.41%;--wh:14.91%;animation-delay:0.065s}
 .tb-hero-candles__candle:nth-child(3){--b:28.64%;--h:4.5%;--wb:16.92%;--wh:21.66%;animation-delay:0.13s}
@@ -215,3 +215,41 @@ body{font-family:'Plus Jakarta Sans',Arial,Helvetica,sans-serif;color:var(--text
 .tb-hero-candles__candle:nth-child(18){--b:64.8%;--h:9.78%;--wb:45.47%;--wh:29.61%;animation-delay:1.105s}
 @keyframes tb-hero-candle-fade{0%{opacity:0;transform:scaleY(0)}10%{opacity:1;transform:scaleY(1.5)}50%{opacity:1;transform:scaleY(1.35)}70%{opacity:0;transform:scaleY(1.5)}100%{opacity:0;transform:scaleY(0)}}
 @media(prefers-reduced-motion:reduce){.tb-hero-candles__candle{animation:none!important;opacity:1;transform:none}}
+
+/* Gentle staggered movement for the gold-market chart bars. */
+.price-bars i{transform-origin:center bottom;animation:tb-price-bar-wave 3.8s ease-in-out infinite}
+.price-bars i:nth-child(2n){animation-duration:4.3s}
+.price-bars i:nth-child(3n){animation-duration:3.5s}
+.price-bars i:nth-child(1){animation-delay:-.2s}
+.price-bars i:nth-child(2){animation-delay:-1.1s}
+.price-bars i:nth-child(3){animation-delay:-2s}
+.price-bars i:nth-child(4){animation-delay:-.7s}
+.price-bars i:nth-child(5){animation-delay:-2.8s}
+.price-bars i:nth-child(6){animation-delay:-1.6s}
+.price-bars i:nth-child(7){animation-delay:-3.1s}
+.price-bars i:nth-child(8){animation-delay:-.4s}
+.price-bars i:nth-child(9){animation-delay:-2.3s}
+.price-bars i:nth-child(10){animation-delay:-1.3s}
+.price-bars i:nth-child(11){animation-delay:-3.4s}
+.price-bars i:nth-child(12){animation-delay:-1.9s}
+@keyframes tb-price-bar-wave{0%,100%{transform:scaleY(.65)}50%{transform:scaleY(1.12)}}
+@media(prefers-reduced-motion:reduce){.price-bars i{animation:none!important;transform:none}}
+
+@media(max-width:650px){.tb-hero-candles{width:110%;right:-15%;bottom:12%;opacity:.1}.tb-hero-candles__chart{height:170px}}
+
+
+/* Trial metallic brand artwork: supplied image blended into the page. */
+.page-brand-art{width:min(54vw,690px);right:-4%;top:14vh;opacity:.28;mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse at 51% 51%,#000 33%,transparent 72%);mask-image:radial-gradient(ellipse at 51% 51%,#000 33%,transparent 72%)}
+.page-brand-art img{filter:drop-shadow(0 0 22px rgba(55,129,252,.2));object-fit:contain}
+@media(max-width:900px){.page-brand-art{width:520px;right:-160px;top:22vh;opacity:.18}}
+@media(max-width:500px){.page-brand-art{width:400px;right:-145px;top:28vh;opacity:.16}}
+
+/* Left-side hero candles and clean metallic logo without background lighting. */
+.tb-hero-candles{left:-3%;right:auto}
+.page-brand-art{mix-blend-mode:normal;-webkit-mask-image:none;mask-image:none}
+.page-brand-art img{filter:none}
+@media(max-width:650px){.tb-hero-candles{left:-15%;right:auto}}
+
+/* Viewport-fixed candle artwork persists throughout scrolling and route changes. */
+#app>.tb-hero-candles{position:fixed;z-index:-1;left:-3%;right:auto;top:44vh;bottom:auto;width:min(76vw,780px);margin:0;pointer-events:none}
+@media(max-width:650px){#app>.tb-hero-candles{left:-15%;right:auto;top:49vh;width:110%}}
